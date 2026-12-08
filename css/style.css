@@ -2,13 +2,13 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #f7d699;
+    background-color: #094407;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
 .menu {
-    background-color: #356e67;
+    background-color: #33526e;
     width: 400px;
     margin: 150px auto;
     padding: 40px;
@@ -17,18 +17,18 @@ body {
 }
 
 h1 {
-    color: white;
+    color: rgb(208, 198, 255);
     font-size: 32px;
 }
 
 p {
-    color: white;
+    color: rgb(208, 198, 255);
     font-size: 18px;
 }
 
 button {
     background-color: orange;
-    color: white;
+    color: rgb(208, 198, 255);
     border: none;
     padding: 15px 30px;
     font-size: 20px;

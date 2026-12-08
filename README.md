@@ -1,7 +1,7 @@
 
 # Hill Climb Racing -tyylinen ajopeli
 
-## 1. Hyväksytty aiheen kuvaus
+## 1. Aihe
 
 **Aihe:** Verkkoselaimessa toimiva Hill Climb Racing 2 -tyylinen ajopeli.
 ## 2. Idea

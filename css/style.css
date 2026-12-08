@@ -2,13 +2,13 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #87CEEB;
+    background-color: #f7d699;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
 .menu {
-    background-color: #d400ff;
+    background-color: #356e67;
     width: 400px;
     margin: 150px auto;
     padding: 40px;

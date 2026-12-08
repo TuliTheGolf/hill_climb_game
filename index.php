@@ -13,7 +13,7 @@
     <div class="menu">
         <h1>Hill Climb Racing</h1>
 
-        <p>Tervetuloa ajopeliin!</p>
+        <p>Tervetuloa pelaamaan!</p>
 
         <button onclick="startGame()">ALOITA PELI</button>
 

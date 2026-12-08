@@ -1,0 +1,41 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #87CEEB;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.menu {
+    background-color: #4CAF50;
+    width: 400px;
+    margin: 150px auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: white;
+    font-size: 32px;
+}
+
+p {
+    color: white;
+    font-size: 18px;
+}
+
+button {
+    background-color: orange;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkorange;
+}

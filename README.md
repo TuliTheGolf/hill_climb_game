@@ -1,3 +1,50 @@
+# Käyttöohje
+
+## 1. Käytetyt teknologiat
+
+- HTML – verkkosivun rakenne
+- CSS – pelin ulkoasu
+- JavaScript – pelin toiminta ja auton ohjaaminen
+- PHP – tietojen käsittely
+- MySQL – tietokanta
+- XAMPP – paikallinen palvelin
+
+## 2. Asennusohje
+
+1. Asenna XAMPP tietokoneelle.
+2. Käynnistä Apache ja MySQL.
+3. Kopioi projektin kansio XAMPPin htdocs-kansioon.
+4. Avaa phpMyAdmin osoitteessa http://localhost/phpmyadmin.
+5. Luo tietokanta nimeltä hill_climb_game.
+6. Luo projektin tietokantataulut.
+7. Tarkista php/database.php-tiedoston tietokantayhteyden asetukset.
+8. Avaa selain ja mene osoitteeseen:
+
+http://localhost/hill_climb_game/
+
+## 3. Käyttöohje
+
+1. Avaa peli selaimessa.
+2. Paina Aloita.
+3. Ohjaa autoa kaasulla ja jarrulla.
+4. Kerää kolikoita ajon aikana.
+5. Yritä päästä mahdollisimman pitkälle.
+6. Pelin päätyttyä tarkista tuloksesi.
+
+## 4. Tietoturva-arvio
+
+- Tietokantayhteyden asetukset pidetään erillisessä PHP-tiedostossa.
+- Käyttäjän syötteet tarkistetaan ennen tietokantaan tallentamista.
+- Tietokantakyselyissä käytetään valmisteltuja lauseita (prepared statements).
+- Käyttäjän syötteitä ei tulosteta sivulle ilman asianmukaista suojausta.
+- Tietokantaa käytetään paikallisesti XAMPPin kautta.
+
+## 5. Tekoälyn käyttö
+
+Tekoälyä käytetään apuna projektin suunnittelun, ohjelmoinnin ja virheiden selvittämisen.
+
+Tekoälyn antamat koodit ja ehdotukset tarkistetaan ja testataan itse.
+
 
 # Hill Climb Racing -tyylinen ajopeli
 

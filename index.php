@@ -11,16 +11,16 @@
 <body>
 
     <div class="menu">
-        <h1>Hill Climb Racing</h1>
+    <h1>Hill Climb Racing</h1>
+    <p>Tervetuloa ajopeliin!</p>
+    <button onclick="startGame()">ALOITA PELI</button>
+    <p id="message"></p>
+</div>
 
-        <p>Tervetuloa pelaamaan!</p>
+<!-- LISÄÄ CANVAS TÄHÄN -->
+<canvas id="gameCanvas" width="800" height="400"></canvas>
 
-        <button onclick="startGame()">ALOITA PELI</button>
-
-        <p id="message"></p>
-    </div>
-
-    <script src="js/game.js"></script>
+<script src="js/game.js"></script>
 
 </body>
 </html>

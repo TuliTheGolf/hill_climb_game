@@ -5,22 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hill Climb Racing</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <div class="menu">
-    <h1>Hill Climb Racing</h1>
-    <p>Tervetuloa ajopeliin!</p>
-    <button onclick="startGame()">ALOITA PELI</button>
-    <p id="message"></p>
-</div>
+        <h1>Hill Climb Racing</h1>
+        <p>Tervetuloa ajopeliin!</p>
+        <button onclick="startGame()">ALOITA PELI</button>
+        <p id="message"></p>
+    </div>
 
-<!-- LISÄÄ CANVAS TÄHÄN -->
-<canvas id="gameCanvas" width="800" height="400"></canvas>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
 
-<script src="js/game.js"></script>
+    <script src="js/game.js"></script>
 
 </body>
 </html>

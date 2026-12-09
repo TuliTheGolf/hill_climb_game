@@ -1,7 +1,11 @@
 
-// Haetaan pelialue ja piirto-ominaisuudet
+// Haetaan pelialue
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
+
+// Haetaan valikko ja painike
+const menu = document.getElementById("menu");
+const startButton = document.getElementById("startButton");
 
 // Auton tiedot
 let auto = {
@@ -10,17 +14,14 @@ let auto = {
     nopeus: 5
 };
 
-// Pelin tila
-let peliKaynnissa = false;
-
 // Piirretään auto
 function piirraAuto() {
-    // Auton runko
     ctx.fillStyle = "red";
     ctx.fillRect(auto.x, auto.y, 60, 30);
 
-    // Auton renkaat
+    // Renkaat
     ctx.fillStyle = "black";
+
     ctx.beginPath();
     ctx.arc(auto.x + 15, auto.y + 30, 8, 0, Math.PI * 2);
     ctx.fill();
@@ -30,9 +31,9 @@ function piirraAuto() {
     ctx.fill();
 }
 
-// Piirretään peli
+// Piirretään pelialue
 function piirraPeli() {
-    // Tausta
+    // Taivas
     ctx.fillStyle = "lightblue";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -46,22 +47,19 @@ function piirraPeli() {
 
 // Aloitetaan peli
 function startGame() {
-    peliKaynnissa = true;
-
-    // Piilotetaan valikko
-    document.querySelector(".menu").style.display = "none";
-
-    // Näytetään pelialue
+    menu.style.display = "none";
     canvas.style.display = "block";
 
-    // Piirretään peli
     piirraPeli();
 }
 
-// Auton ohjaus näppäimistöllä
+// Painikkeen toiminto
+startButton.addEventListener("click", startGame);
+
+// Auton liikuttaminen
 document.addEventListener("keydown", function(event) {
 
-    if (!peliKaynnissa) {
+    if (canvas.style.display === "none") {
         return;
     }
 
@@ -73,9 +71,8 @@ document.addEventListener("keydown", function(event) {
         auto.x -= auto.nopeus;
     }
 
-    // Estetään autoa menemästä pelialueen ulkopuolelle
+    // Estetään autoa menemästä ulos
     auto.x = Math.max(0, Math.min(auto.x, canvas.width - 60));
 
-    // Piirretään peli uudelleen
     piirraPeli();
 });

@@ -1,41 +1,255 @@
+/* YLEISET ASETUKSET */
+* {
+    box-sizing: border-box;
+}
 
+html,
 body {
+    width: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #094407;
+    overflow: hidden;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
-.menu {
-    background-color: #33526e;
-    width: 400px;
-    margin: 150px auto;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+body {
+    background: linear-gradient(#55bdf2, #b5e9ff);
 }
 
+/* VALIKOT */
+.menu,
+.garage {
+    width: 90%;
+    max-width: 650px;
+    min-height: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background: linear-gradient(#65c94b, #348b32);
+    border: 6px solid #286d25;
+    border-radius: 25px;
+    box-shadow: 0 8px 0 #205d20;
+    color: white;
+}
+
+/* OTSIKOT */
 h1 {
-    color: rgb(208, 198, 255);
-    font-size: 32px;
+    font-size: 42px;
+    color: white;
+    text-shadow: 3px 3px #286d25;
 }
 
-p {
-    color: rgb(208, 198, 255);
-    font-size: 18px;
+h2 {
+    margin-bottom: 5px;
 }
 
+/* YLEISET PAINIKKEET */
 button {
-    background-color: orange;
-    color: rgb(208, 198, 255);
-    border: none;
-    padding: 15px 30px;
-    font-size: 20px;
-    border-radius: 10px;
+    display: block;
+    width: 230px;
+    margin: 15px auto;
+    padding: 15px;
+    border: 3px solid #a34d00;
+    border-radius: 12px;
+    background: linear-gradient(#ffc34d, #f28a16);
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
     cursor: pointer;
+    box-shadow: 0 5px 0 #a34d00;
 }
 
 button:hover {
-    background-color: rgb(167, 29, 29);
+    background: #ffda70;
+    color: #603000;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #a34d00;
+}
+
+/* KOLIKOT */
+.coins {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+/* AUTOJEN VALINTA */
+.car-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.car-display {
+    width: 300px;
+    max-width: 65%;
+    height: 160px;
+    margin: 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.car-display img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+
+/* NUOLIPAINIKKEET */
+.car-selector .arrow-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    min-width: 55px;
+    height: 55px;
+    margin: 0;
+    padding: 5px;
+    font-size: 25px;
+}
+
+/* OHJETEKSTI */
+.car-instructions {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =================================
+   PELIALUE
+================================= */
+
+#gameArea {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    z-index: 1000 !important;
+}
+
+/* PELIKARTTA */
+#gameCanvas {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    z-index: 1 !important;
+}
+
+/* TAKAISIN AUTOTALLIIN -PAINIKKEEN ALUE */
+#gameControls {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 99999 !important;
+}
+
+/* TAKAISIN AUTOTALLIIN -PAINIKE */
+#gameControls #menuButton {
+    display: block !important;
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    width: 220px !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    background: #222 !important;
+    color: white !important;
+    border: 2px solid white !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: none !important;
+    z-index: 99999 !important;
+}
+
+#gameControls #menuButton:hover {
+    background: #444 !important;
+    color: white !important;
+}
+
+/* PIENET NÄYTÖT */
+@media (max-width: 600px) {
+
+    .menu,
+    .garage {
+        width: 92%;
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .car-display {
+        height: 130px;
+    }
+
+    .car-display img {
+        height: 105px;
+    }
+
+    .car-selector .arrow-button {
+        width: 45px;
+        min-width: 45px;
+        height: 45px;
+    }
+
+    #gameControls {
+        top: 10px !important;
+        right: 10px !important;
+    }
+
+    #gameControls #menuButton {
+        width: 190px !important;
+        padding: 10px !important;
+        font-size: 14px !important;
+    }
+}
+#gameControls {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    display: none;
+    z-index: 999999 !important;
+}
+
+#gameControls #menuButton {
+    display: block !important;
+    width: 220px !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    background: #222 !important;
+    color: white !important;
+    border: 2px solid white !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
 }

@@ -1,123 +1,124 @@
+
 <!DOCTYPE html>
 <html lang="fi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Oma ajopeli</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- ALOITUSVALIKKO -->
-    <div id="menu" class="menu">
-        <h1>OMA AJOPELI</h1>
-        <p>Valmiina ajamaan?</p>
-        <button id="startButton">ALOITA PELI</button>
+    <!-- Aloitusvalikko -->
+    <div id="menu" class="valikko">
+        <h1>MAASTOAJO</h1>
+        <button id="startButton" class="nappi">PELAA</button>
     </div>
 
+    <!-- Päävalikko -->
+    <div id="mainChoice" class="valikko piilossa">
+        <h1>MAASTOAJO</h1>
 
-    <!-- AUTOTALLI -->
-    <div id="garage" class="garage" style="display: none;">
+        <p class="kolikot">Kolikot: <span id="coinCount">9000</span></p>
+
+        <button id="quickDriveButton" class="nappi">AJA</button>
+        <button id="garageOpenButton" class="nappi">AUTOTALLI</button>
+    </div>
+
+    <!-- Autotalli -->
+    <div id="garage" class="valikko piilossa">
 
         <h1>AUTOTALLI</h1>
 
-        <div class="coins">
-            🪙 Kolikot: <span id="coins">20000</span>
-        </div>
+        <p class="kolikot">
+            Kolikot: <span id="garageCoinCount">9000</span>
+        </p>
 
-        <!-- AUTOJEN SELAAMINEN -->
-        <div class="car-selector">
+        <div class="auton-valinta">
 
-            <button id="previousCar"
-                    class="arrow-button"
-                    aria-label="Edellinen auto">
-                ❮
-            </button>
+            <button id="previousCar" class="nuoli">❮</button>
 
-            <div class="car-display">
-                <img
-                    id="garageCarImage"
-                    src="images/auto1.webp"
-                    alt="Valittu auto">
+            <div class="auto-tiedot">
+                <img id="garageCarImage" src="images/auto1.webp" alt="Valittu auto">
+
+                <h2 id="carName">PERUSAUTO</h2>
+
+                <p id="carDescription">
+                    Tavallinen ja luotettava auto.
+                </p>
+
+                <p id="carPrice" class="auton-hinta">Hinta: 400</p>
+
+                <button id="driveButton" class="nappi">
+                    AJA TÄLLÄ AUTOLLA
+                </button>
+
+                <button id="buyCarButton" class="nappi">
+                    OSTA AUTO
+                </button>
             </div>
 
-            <button id="nextCar"
-                    class="arrow-button"
-                    aria-label="Seuraava auto">
-                ❯
-            </button>
+            <button id="nextCar" class="nuoli">❯</button>
 
         </div>
 
-        <h2 id="carName">PERUSAUTO</h2>
+        <!-- Päivitykset -->
+        <div class="paivitykset">
 
-        <p id="carDescription">
-            Tavallinen ja luotettava auto.
-        </p>
+            <h2>AUTON PÄIVITYKSET</h2>
 
-        <p class="car-instructions">
-            Voit vaihtaa autoa nuolinäppäimillä.
-        </p>
+            <div class="paivitys">
+                <h3>MOOTTORI</h3>
+                <p id="engineLevel">Taso 0</p>
+                <button id="upgradeEngineButton" class="nappi nappi-sininen">
+                    PÄIVITÄ (200)
+                </button>
+            </div>
 
-        <button id="driveButton">AJA</button>
-        <button id="garageButton">TALLI</button>
-        <button id="backButton">TAKAISIN</button>
+            <div class="paivitys">
+                <h3>RENKAAT</h3>
+                <p id="tireLevel">Taso 0</p>
+                <button id="upgradeTiresButton" class="nappi nappi-sininen">
+                    PÄIVITÄ (150)
+                </button>
+            </div>
 
-    </div>
+            <div class="paivitys">
+                <h3>JOUSITUS</h3>
+                <p id="suspensionLevel">Taso 0</p>
+                <button id="upgradeSuspensionButton" class="nappi nappi-sininen">
+                    PÄIVITÄ (250)
+                </button>
+            </div>
 
+        </div>
 
-    <!-- TALLIN TIEDOT -->
-    <div id="garageInfo" class="garage" style="display: none;">
-
-        <h1>TALLI</h1>
-
-        <p>Sinulla on käytössä valitsemasi auto.</p>
-
-        <button id="garageBackButton">TAKAISIN</button>
-
-    </div>
-
-
-    <!-- PELIALUE -->
-    <div id="gameArea" style="display: none;">
-
-        <canvas id="gameCanvas"></canvas>
-
-    </div>
-
-
-    <!-- TAKAISIN AUTOTALLIIN -PAINIKE -->
-    <!-- Tämä on nyt gameArea-elementin ULKOPUOLELLA -->
-    <div id="gameControls" style="display: none;">
-
-        <button id="menuButton">
-            TAKAISIN AUTOTALLIIN
+        <button id="backButton" class="nappi nappi-harmaa">
+            TAKAISIN
         </button>
 
     </div>
 
+    <!-- Peli -->
+    <div id="gameArea" class="piilossa">
 
-    <!-- JAVASCRIPT -->
+        <div class="pelin-ylapalkki">
+            <p>Kolikot: <span id="gameCoinCount">9000</span></p>
+            <button id="menuButton" class="nappi">TAKAISIN AUTOTALLIIN</button>
+        </div>
+
+        <canvas id="gameCanvas" width="1300" height="900"></canvas>
+
+        <div class="ohjeet">
+            <p>Nuoli oikealle = kiihdytä</p>
+            <p>Nuoli vasemmalle = hidasta</p>
+        </div>
+
+    </div>
+
     <script src="js/game.js"></script>
 
 </body>
 </html>
-<!-- PELIALUE -->
-<div id="gameArea" style="display: none;">
-
-    <canvas id="gameCanvas"></canvas>
-
-</div>
-
-<!-- TAKAISIN AUTOTALLIIN -PAINIKE -->
-<div id="gameControls" style="display: none;">
-
-    <button id="menuButton">
-        TAKAISIN AUTOTALLIIN
-    </button>
-
-</div>

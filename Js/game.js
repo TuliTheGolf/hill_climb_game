@@ -62,6 +62,28 @@ const autot = [
         moottori: 0,
         renkaat: 0,
         jousitus: 0
+    },
+    {
+        nimi: "RALLIAUTO",
+        kuva: "images/auto4.webp",
+        kuvaus: "Nopea ralliauto vaikeisiin maastoihin.",
+        nopeus: 12,
+        hinta: 1500,
+        ostettu: false,
+        moottori: 0,
+        renkaat: 0,
+        jousitus: 0
+    },
+    {
+        nimi: "MONSTERIAUTO",
+        kuva: "images/auto5.webp",
+        kuvaus: "Suuret renkaat ja tehokas moottori.",
+        nopeus: 14,
+        hinta: 2500,
+        ostettu: false,
+        moottori: 0,
+        renkaat: 0,
+        jousitus: 0
     }
 ];
 
@@ -204,7 +226,7 @@ function ostaAuto() {
     if (tiedot.ostettu) return;
 
     if (kolikot < tiedot.hinta) {
-        alert("Sinulla ei ole tarpeeksi kolikoita!");
+        ("Sinulla ei ole tarpeeksi kolikoita!");
         return;
     }
 
@@ -213,8 +235,6 @@ function ostaAuto() {
 
     tallennaTiedot();
     naytaAuto();
-
-    alert("Ostit auton!");
 }
 
 // PÄIVITYKSET
@@ -249,19 +269,19 @@ function ostaPaivitys(tyyppi) {
     const tiedot = autot[valittuAuto];
 
     if (!tiedot.ostettu) {
-        alert("Osta auto ensin!");
+        ("Osta auto ensin!");
         return;
     }
 
     if (tiedot[tyyppi] >= 20) {
-        alert("Päivitys on jo maksimitasolla!");
+        ("Päivitys on jo maksimitasolla!");
         return;
     }
 
     const hinta = paivitystenHinnat[tyyppi] * (tiedot[tyyppi] + 1);
 
     if (kolikot < hinta) {
-        alert("Sinulla ei ole tarpeeksi kolikoita!");
+        ("Sinulla ei ole tarpeeksi kolikoita!");
         return;
     }
 
@@ -657,7 +677,7 @@ function piirraGameOver() {
 // PELIN ALOITUS
 function kaynnistaPeli() {
     if (!autot[valittuAuto].ostettu) {
-        alert("Osta auto ensin!");
+        ("Osta auto ensin!");
         return;
     }
 

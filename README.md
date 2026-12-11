@@ -85,10 +85,10 @@ Tietokantaan tallennetaan:
 |---|---|
 | Autolla ajaminen ja liikkuminen maastossa | Must |
 | Kaasun ja jarrun ohjaaminen | Must |
-| Kolikoiden kerääminen | Must |
-| Pisteiden ja ennätysten tallentaminen | Should |
-| Autojen ostaminen ja vaihtaminen | Should |
-| Autojen parantaminen | Could |
+| Kolikoiden kerääminen | should |
+| Pisteiden ja ennätysten tallentaminen | must |
+| Autojen ostaminen ja vaihtaminen | must |
+| Autojen parantaminen | must |
 
 ## 6. Käyttäjätarinat
 

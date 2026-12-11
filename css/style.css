@@ -308,3 +308,7 @@ h2 {
     font-size: 12px;
     color: #aaa;
 }
+#gameArea {
+    position: relative;
+}
+

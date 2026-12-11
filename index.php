@@ -117,7 +117,7 @@
 
         <div class="pelin-ylapalkki">
             <p>
-                Kolikot: <span id="gameCoinCount">9000</span>
+                Kolikot: <span id="gameCoinCount">400</span>
             </p>
 
             <button id="menuButton" class="nappi">
@@ -127,6 +127,14 @@
 
         <!-- PELICANVAS -->
         <canvas id="gameCanvas" width="1300" height="900"></canvas>
+
+        <div id="mittaristo">
+    <div class="mittari">
+        <span>NOPEUS</span>
+        <div id="nopeus">0</div>
+        <small>KM/H</small>
+    </div>
+</div>
 
         <!-- NOPEUSMITTARI -->
         <div id="mittaristo">

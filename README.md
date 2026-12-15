@@ -41,7 +41,7 @@ http://localhost/hill_climb_game/
 
 ## 5. Tekoälyn käyttö
 
-Tekoälyä käytetään apuna projektin suunnittelun, ohjelmoinnin ja virheiden selvittämisen.
+Tekoälyä käytetään apuna projektin ohjelmoinnin ja virheiden selvittämisen.
 
 Tekoälyn antamat koodit ja ehdotukset tarkistetaan ja testataan itse.
 

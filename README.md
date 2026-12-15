@@ -211,20 +211,26 @@ Pelin tiedostot sijaitsevat XAMPPin htdocs-kansiossa.
 
 
 ## 12. Testaus
-
+Kyllä = toimii
+ei= ei toimi
 | Testaus | Toimiiko |
 |---|---:|
 | ajaa suoralla | Kyllä |
 | ajaa vuoret ylös ja alas | heikosti |
 | liikkuu ilmassa nuolilla | kyllä |
 | jaruttaa alamaessä | Kyllä |
-| game over ruutu | ei toimi |
+| game over ruutu | ei |
 | autojen vaihtaminen | Kyllä |
 | autojen hinnat | Kyllä |
 | autojen päivitykset | KYLLÄ |
 | voi ostaa autoja | kyllä |
 | Kolikkojen keräys | Kyllä |
+|kolikot päivittyy ajon jäkeen|kyllä|
 | Nollaa päivitykset | kyllä |
 | nollaa autot | Kyllä |
 | aja autolla | Kyllä |
 | takaisin | kyllä |
+|auton osto liian vähällä kolikolla|kyllä|
+|auton päivitys liian vähällä kolikolla|kyllä|
+|päivitysten max taso|kyllä|
+

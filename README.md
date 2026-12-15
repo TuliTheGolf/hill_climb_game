@@ -218,9 +218,13 @@ Pelin tiedostot sijaitsevat XAMPPin htdocs-kansiossa.
 | ajaa vuoret ylös ja alas | heikosti |
 | liikkuu ilmassa nuolilla | kyllä |
 | jaruttaa alamaessä | Kyllä |
-| Kaasun ja jarrun ohjaaminen | 1 h |
-| Kolikoiden kerääminen | 5 h |
-| Pisteiden ja matkan laskeminen | 6 h |
-| Tulosten tallentaminen tietokantaan | 3 h |
-| Pelin päättymisen toteuttaminen | 3 h |
-| Testaaminen ja virheiden korjaaminen | 10 h |
+| game over ruutu | ei toimi |
+| autojen vaihtaminen | Kyllä |
+| autojen hinnat | Kyllä |
+| autojen päivitykset | KYLLÄ |
+| voi ostaa autoja | kyllä |
+| Kolikkojen keräys | Kyllä |
+| Nollaa päivitykset | kyllä |
+| nollaa autot | Kyllä |
+| aja autolla | Kyllä |
+| takaisin | kyllä |

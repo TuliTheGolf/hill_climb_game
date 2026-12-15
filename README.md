@@ -41,7 +41,7 @@ http://localhost/hill_climb_game/
 
 ## 5. Tekoälyn käyttö
 
-Tekoälyä käytetään apuna projektin suunnittelun, ohjelmoinnin ja virheiden selvittämisen.
+Tekoälyä käytetään apuna projektin ohjelmoinnin ja virheiden selvittämisen.
 
 Tekoälyn antamat koodit ja ehdotukset tarkistetaan ja testataan itse.
 
@@ -208,3 +208,19 @@ Suunnitelman sijainti:
 docs/suunnitelma/suunnitelma.md
 
 Pelin tiedostot sijaitsevat XAMPPin htdocs-kansiossa.
+
+
+## 12. Testaus
+
+| Testaus | Toimiiko |
+|---|---:|
+| ajaa suoralla | Kyllä |
+| ajaa vuoret ylös ja alas | heikosti |
+| liikkuu ilmassa nuolilla | kyllä |
+| jaruttaa alamaessä | Kyllä |
+| Kaasun ja jarrun ohjaaminen | 1 h |
+| Kolikoiden kerääminen | 5 h |
+| Pisteiden ja matkan laskeminen | 6 h |
+| Tulosten tallentaminen tietokantaan | 3 h |
+| Pelin päättymisen toteuttaminen | 3 h |
+| Testaaminen ja virheiden korjaaminen | 10 h |

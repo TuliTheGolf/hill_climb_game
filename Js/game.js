@@ -19,6 +19,17 @@ const buyCarButton = document.getElementById("buyCarButton");
 const backButton = document.getElementById("backButton");
 const menuButton = document.getElementById("menuButton");
 
+// NOLLAUSNAPIT
+const resetUpgradesButton = document.getElementById("resetUpgradesButton");
+const resetCarsButton = document.getElementById("resetCarsButton");
+
+// GAME OVER -ELEMENTIT
+const gameOverScreen = document.getElementById("gameOverScreen");
+const finalDistance = document.getElementById("finalDistance");
+const earnedCoins = document.getElementById("earnedCoins");
+const restartButton = document.getElementById("restartButton");
+const gameOverMenuButton = document.getElementById("gameOverMenuButton");
+
 // AUTOTALLIN TIEDOT
 const garageCarImage = document.getElementById("garageCarImage");
 const carName = document.getElementById("carName");
@@ -39,6 +50,51 @@ const suspensionLevel = document.getElementById("suspensionLevel");
 const upgradeEngineButton = document.getElementById("upgradeEngineButton");
 const upgradeTiresButton = document.getElementById("upgradeTiresButton");
 const upgradeSuspensionButton = document.getElementById("upgradeSuspensionButton");
+
+// HTML-TARKISTUS
+const pakollisetElementit = [
+    canvas,
+    menu,
+    mainChoice,
+    garage,
+    gameArea,
+    startButton,
+    quickDriveButton,
+    garageOpenButton,
+    previousCar,
+    nextCar,
+    driveButton,
+    buyCarButton,
+    backButton,
+    menuButton,
+    resetUpgradesButton,
+    resetCarsButton,
+    gameOverScreen,
+    finalDistance,
+    earnedCoins,
+    restartButton,
+    gameOverMenuButton,
+    garageCarImage,
+    carName,
+    carDescription,
+    carPrice,
+    coinCount,
+    garageCoinCount,
+    gameCoinCount,
+    nopeusMittari,
+    engineLevel,
+    tireLevel,
+    suspensionLevel,
+    upgradeEngineButton,
+    upgradeTiresButton,
+    upgradeSuspensionButton
+];
+
+if (pakollisetElementit.some(elementti => !elementti)) {
+    throw new Error(
+        "Jokin HTML-elementti puuttuu. Tarkista index.html ja painikkeiden ID:t."
+    );
+}
 
 // AUTOT
 const autot = [
@@ -99,6 +155,7 @@ if (!Number.isFinite(kolikot) || kolikot < 0) {
     kolikot = 500;
 }
 
+// LADATAAN AUTOT
 try {
     const tallennetutAutot = JSON.parse(
         localStorage.getItem("autotiedot") || "null"
@@ -106,13 +163,25 @@ try {
 
     if (Array.isArray(tallennetutAutot)) {
         autot.forEach(function(auto, indeksi) {
-            if (tallennetutAutot[indeksi]) {
-                Object.assign(auto, tallennetutAutot[indeksi]);
+            const tallennettu = tallennetutAutot[indeksi];
 
-                // Varmistetaan, että päivitystasot ovat olemassa
-                auto.moottori ??= 0;
-                auto.renkaat ??= 0;
-                auto.jousitus ??= 0;
+            if (tallennettu) {
+                auto.ostettu = Boolean(tallennettu.ostettu);
+
+                auto.moottori = Math.max(
+                    0,
+                    Number(tallennettu.moottori) || 0
+                );
+
+                auto.renkaat = Math.max(
+                    0,
+                    Number(tallennettu.renkaat) || 0
+                );
+
+                auto.jousitus = Math.max(
+                    0,
+                    Number(tallennettu.jousitus) || 0
+                );
             }
         });
     }
@@ -128,6 +197,8 @@ const paivitystenHinnat = {
     jousitus: 250
 };
 
+const maksimiPaivitysTaso = 25;
+
 // AUTON KUVAT
 const autoKuvat = autot.map(function(tiedot) {
     const kuva = new Image();
@@ -142,14 +213,21 @@ let kameraX = 0;
 let matka = 0;
 let wheelSpin = 0;
 
+// MATKAKOLIKOT
+let viimeisinKolikkoMatka = 0;
+let ajonAnsaitsematKolikot = 0;
+
+const kolikkoVali = 100;
+const kolikkoPalkinto = 10;
+
 const painetutNappaimet = {};
 
 // FYSIIKAN ASETUKSET
-const painovoima = 0.40;
-const pyoranSade = 17;
+const painovoima = 0.8;
+const pyoranSade = 15;
 
 // AUTON PAINOPISTE
-const painopisteX = 0;
+const painopisteX = -6;
 const painopisteY = 12;
 
 // AUTON FYSIIKKA
@@ -173,7 +251,7 @@ function alustaAuto() {
 
 // TALLENNUS
 function tallennaTiedot() {
-    localStorage.setItem("kolikot", kolikot);
+    localStorage.setItem("kolikot", String(kolikot));
     localStorage.setItem("autotiedot", JSON.stringify(autot));
 }
 
@@ -182,6 +260,35 @@ function paivitaKolikot() {
     coinCount.textContent = kolikot;
     garageCoinCount.textContent = kolikot;
     gameCoinCount.textContent = kolikot;
+}
+
+// MATKASTA SAATAVAT KOLIKOT
+function tarkistaMatkaKolikot() {
+    const saavutetutPalkinnot = Math.floor(
+        matka / kolikkoVali
+    );
+
+    const saadutPalkinnot =
+        saavutetutPalkinnot -
+        Math.floor(viimeisinKolikkoMatka / kolikkoVali);
+
+    if (saadutPalkinnot > 0) {
+        const saadutKolikot =
+            saadutPalkinnot * kolikkoPalkinto;
+
+        kolikot += saadutKolikot;
+        ajonAnsaitsematKolikot += saadutKolikot;
+
+        viimeisinKolikkoMatka =
+            saavutetutPalkinnot * kolikkoVali;
+
+        tallennaTiedot();
+        paivitaKolikot();
+
+        console.log(
+            "Sait " + saadutKolikot + " kolikkoa ajomatkasta!"
+        );
+    }
 }
 
 // VALIKOT
@@ -207,7 +314,9 @@ function naytaAuto() {
         driveButton.style.display = "block";
         buyCarButton.style.display = "none";
     } else {
-        carPrice.textContent = "HINTA: " + tiedot.hinta + " KOLIKKOA";
+        carPrice.textContent =
+            "HINTA: " + tiedot.hinta + " KOLIKKOA";
+
         driveButton.style.display = "none";
         buyCarButton.style.display = "block";
     }
@@ -258,34 +367,37 @@ function paivitaPaivitykset() {
     suspensionLevel.textContent = "Taso " + tiedot.jousitus;
 
     upgradeEngineButton.textContent =
-        tiedot.moottori >= 20
+        tiedot.moottori >= maksimiPaivitysTaso
             ? "MAX TASO"
             : "PÄIVITÄ (" +
               paivitystenHinnat.moottori * (tiedot.moottori + 1) +
               ")";
 
     upgradeTiresButton.textContent =
-        tiedot.renkaat >= 20
+        tiedot.renkaat >= maksimiPaivitysTaso
             ? "MAX TASO"
             : "PÄIVITÄ (" +
               paivitystenHinnat.renkaat * (tiedot.renkaat + 1) +
               ")";
 
     upgradeSuspensionButton.textContent =
-        tiedot.jousitus >= 20
+        tiedot.jousitus >= maksimiPaivitysTaso
             ? "MAX TASO"
             : "PÄIVITÄ (" +
               paivitystenHinnat.jousitus * (tiedot.jousitus + 1) +
               ")";
 
     upgradeEngineButton.disabled =
-        !tiedot.ostettu || tiedot.moottori >= 20;
+        !tiedot.ostettu ||
+        tiedot.moottori >= maksimiPaivitysTaso;
 
     upgradeTiresButton.disabled =
-        !tiedot.ostettu || tiedot.renkaat >= 20;
+        !tiedot.ostettu ||
+        tiedot.renkaat >= maksimiPaivitysTaso;
 
     upgradeSuspensionButton.disabled =
-        !tiedot.ostettu || tiedot.jousitus >= 20;
+        !tiedot.ostettu ||
+        tiedot.jousitus >= maksimiPaivitysTaso;
 }
 
 // PÄIVITYKSEN OSTAMINEN
@@ -297,7 +409,7 @@ function ostaPaivitys(tyyppi) {
         return;
     }
 
-    if (tiedot[tyyppi] >= 20) {
+    if (tiedot[tyyppi] >= maksimiPaivitysTaso) {
         alert("Päivitys on jo maksimitasolla!");
         return;
     }
@@ -318,6 +430,56 @@ function ostaPaivitys(tyyppi) {
     paivitaPaivitykset();
 }
 
+// PÄIVITYSTEN NOLLAUS
+resetUpgradesButton.addEventListener("click", function() {
+    const vahvistus = confirm(
+        "Haluatko varmasti nollata kaikkien autojen päivitykset?"
+    );
+
+    if (!vahvistus) return;
+
+    autot.forEach(function(auto) {
+        auto.moottori = 0;
+        auto.renkaat = 0;
+        auto.jousitus = 0;
+    });
+
+    tallennaTiedot();
+
+    naytaAuto();
+    paivitaPaivitykset();
+    paivitaKolikot();
+
+    alert("Kaikkien autojen päivitykset on nollattu!");
+});
+
+// KAIKKIEN AUTOJEN NOLLAUS
+resetCarsButton.addEventListener("click", function() {
+    const vahvistus = confirm(
+        "Haluatko varmasti nollata kaikki autot, päivitykset ja kolikot?"
+    );
+
+    if (!vahvistus) return;
+
+    autot.forEach(function(auto, indeksi) {
+        auto.ostettu = indeksi === 0;
+        auto.moottori = 0;
+        auto.renkaat = 0;
+        auto.jousitus = 0;
+    });
+
+    kolikot = 500;
+    valittuAuto = 0;
+
+    tallennaTiedot();
+
+    naytaAuto();
+    paivitaKolikot();
+    paivitaPaivitykset();
+
+    alert("Kaikki autot, päivitykset ja kolikot on nollattu!");
+});
+
 // ---------------------------------
 // SATUNNAINEN MAASTO
 // ---------------------------------
@@ -334,12 +496,10 @@ function luoMaasto() {
         y: 430
     });
 
-    while (x < 100000) {
+    while (x < 1000000) {
         const valinta = Math.random();
-
         const maanKorkeus = 400 + Math.random() * 35;
 
-        // TASAISET OSUUDET
         if (valinta < 0.12) {
             x += 300 + Math.random() * 600;
 
@@ -351,15 +511,10 @@ function luoMaasto() {
         } else {
             let vuorenKorkeus;
 
-            // MATALA VUORI
             if (valinta < 0.42) {
                 vuorenKorkeus = 300 + Math.random() * 75;
-
-            // KESKIKORKEA VUORI
             } else if (valinta < 0.75) {
                 vuorenKorkeus = 220 + Math.random() * 90;
-
-            // KORKEA VUORI
             } else {
                 vuorenKorkeus = 110 + Math.random() * 110;
             }
@@ -372,13 +527,11 @@ function luoMaasto() {
             if (jyrkka) {
                 nousu = 180 + Math.random() * 250;
                 lasku = 180 + Math.random() * 300;
-
             } else {
                 nousu = 400 + Math.random() * 450;
                 lasku = 400 + Math.random() * 500;
             }
 
-            // NOUSU VUORELLE
             x += nousu;
 
             maastoPisteet.push({
@@ -386,7 +539,6 @@ function luoMaasto() {
                 y: vuorenKorkeus
             });
 
-            // LASKU VUORELTA
             x += lasku;
 
             maastoPisteet.push({
@@ -396,34 +548,42 @@ function luoMaasto() {
         }
     }
 
-    // MAASTON LOPPUPISTE
-    // Piste lisätään aina edellisen pisteen jälkeen.
     maastoPisteet.push({
         x: x + 1000,
         y: 430
     });
 }
 
-// LUODAAN ENSIMMÄINEN MAASTO
 luoMaasto();
 
 // MAASTON KORKEUS
 function maastonKorkeus(x) {
-    for (let i = 0; i < maastoPisteet.length - 1; i++) {
-        const a = maastoPisteet[i];
-        const b = maastoPisteet[i + 1];
+    let vasen = 0;
+    let oikea = maastoPisteet.length - 1;
 
-        if (x >= a.x && x <= b.x) {
-            let t = (x - a.x) / (b.x - a.x);
+    while (vasen < oikea - 1) {
+        const keski = Math.floor((vasen + oikea) / 2);
 
-            // PEHMEÄ SIIRTYMÄ
-            t = t * t * (3 - 2 * t);
-
-            return a.y + (b.y - a.y) * t;
+        if (maastoPisteet[keski].x <= x) {
+            vasen = keski;
+        } else {
+            oikea = keski;
         }
     }
 
-    return 430;
+    const a = maastoPisteet[vasen];
+    const b = maastoPisteet[oikea];
+
+    if (!a || !b) {
+        return 430;
+    }
+
+    let t = (x - a.x) / (b.x - a.x);
+    t = Math.max(0, Math.min(1, t));
+
+    t = t * t * (3 - 2 * t);
+
+    return a.y + (b.y - a.y) * t;
 }
 
 // MAASTON KULMA
@@ -434,7 +594,80 @@ function maastonKulma(x) {
     return Math.atan2(oikea - vasen, 4);
 }
 
+// ---------------------------------
+// MAASTON KOLIKOT
+// ---------------------------------
+
+let maastoKolikot = [];
+
+function luoKolikot() {
+    maastoKolikot = [];
+
+    for (
+        let x = 500;
+        x < 1000000;
+        x += 350 + Math.random() * 400
+    ) {
+        maastoKolikot.push({
+            x: x,
+            y: maastonKorkeus(x) - 65,
+            keratty: false
+        });
+    }
+}
+
+function piirraKolikot() {
+    maastoKolikot.forEach(function(kolikko) {
+        if (kolikko.keratty) return;
+
+        const ruutuX = kolikko.x - kameraX;
+
+        if (ruutuX < -30 || ruutuX > canvas.width + 30) {
+            return;
+        }
+
+        ctx.beginPath();
+        ctx.arc(ruutuX, kolikko.y, 13, 0, Math.PI * 2);
+
+        ctx.fillStyle = "#FFD700";
+        ctx.fill();
+
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#B8860B";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(ruutuX, kolikko.y, 6, 0, Math.PI * 2);
+
+        ctx.fillStyle = "#FFF4A3";
+        ctx.fill();
+    });
+}
+
+function kerääKolikot() {
+    maastoKolikot.forEach(function(kolikko) {
+        if (kolikko.keratty) return;
+
+        const dx = auto.x - kolikko.x;
+        const dy = auto.y - kolikko.y;
+
+        const etaisyys = Math.sqrt(dx * dx + dy * dy);
+
+        if (etaisyys < 50) {
+            kolikko.keratty = true;
+
+            kolikot += 10;
+
+            tallennaTiedot();
+            paivitaKolikot();
+        }
+    });
+}
+
+// ---------------------------------
 // TAIVAS
+// ---------------------------------
+
 function piirraTaivas() {
     const taivas = ctx.createLinearGradient(
         0,
@@ -459,7 +692,6 @@ function piirraTaivas() {
     piirraPilvi(700, 70);
 }
 
-// PILVIEN PIIRTÄMINEN
 function piirraPilvi(x, y) {
     ctx.fillStyle = "white";
 
@@ -470,7 +702,10 @@ function piirraPilvi(x, y) {
     ctx.fill();
 }
 
+// ---------------------------------
 // MAASTON PIIRTÄMINEN
+// ---------------------------------
+
 function piirraMaasto() {
     ctx.beginPath();
 
@@ -501,7 +736,6 @@ function piirraMaasto() {
     ctx.fillStyle = maa;
     ctx.fill();
 
-    // VIHREÄ MAASTON REUNA
     ctx.beginPath();
 
     for (let x = 0; x <= canvas.width + 5; x += 5) {
@@ -519,7 +753,10 @@ function piirraMaasto() {
     ctx.stroke();
 }
 
+// ---------------------------------
 // PYÖRIEN SIJAINNIT
+// ---------------------------------
+
 function haePyoraSijainti(paikallinenX, paikallinenY) {
     const cos = Math.cos(auto.kulma);
     const sin = Math.sin(auto.kulma);
@@ -625,7 +862,6 @@ function paivitaFysiikka() {
         if (tunkeutuminen > 0) {
             auto.maassa = true;
 
-            // PAINOPISTEEN SIJAINTI
             const painopiste = haePyoraSijainti(
                 painopisteX,
                 painopisteY
@@ -634,19 +870,16 @@ function paivitaFysiikka() {
             const rX = pyora.x - painopiste.x;
             const rY = pyora.y - painopiste.y;
 
-            // PYÖRÄN NOPEUS
             const pyoranNopeusX =
                 auto.vx - auto.kulmanopeus * rY;
 
             const pyoranNopeusY =
                 auto.vy + auto.kulmanopeus * rX;
 
-            // NORMAALINOPEUS
             const normaaliNopeus =
                 pyoranNopeusX * normalX +
                 pyoranNopeusY * normalY;
 
-            // JOUSITUS JA VAIMENNUS
             const jousenVoima =
                 0.07 + jousitusBonus * 0.03;
 
@@ -662,18 +895,15 @@ function paivitaFysiikka() {
             const voimaX = normalX * voima;
             const voimaY = normalY * voima;
 
-            // VOIMAN VAIKUTUS AUTON LIIKKEESEEN
             auto.vx += voimaX;
             auto.vy += voimaY;
 
-            // PYÖRITYSMOMENTTI
             const momentti =
                 rX * voimaY - rY * voimaX;
 
             auto.kulmanopeus +=
-                momentti / pyorimisMassa * 0.20;
+                momentti / pyorimisMassa * 0.06;
 
-            // KITKA
             const tangenttiX = Math.cos(kulma);
             const tangenttiY = Math.sin(kulma);
 
@@ -693,15 +923,44 @@ function paivitaFysiikka() {
     // AUTON VAKAUS MAASSA
     if (auto.maassa) {
         auto.vy *= 0.65;
-        auto.kulmanopeus *= 0.55;
+
+        let tavoiteKulma = maastonKulma(auto.x);
+
+        tavoiteKulma = Math.max(
+            -0.25,
+            Math.min(0.25, tavoiteKulma)
+        );
+
+        const kulmaEro = Math.atan2(
+            Math.sin(tavoiteKulma - auto.kulma),
+            Math.cos(tavoiteKulma - auto.kulma)
+        );
+
+        auto.kulmanopeus += kulmaEro * 0.12;
+        auto.kulmanopeus *= 0.45;
+    }
+
+    // ILMASSA AUTON KALLISTUMISEN RAJOITTAMINEN
+    if (!auto.maassa) {
+        auto.kulmanopeus *= 0.80;
+
+        const kulmaEro = Math.atan2(
+            Math.sin(-auto.kulma),
+            Math.cos(-auto.kulma)
+        );
+
+        auto.kulmanopeus += kulmaEro * 0.002;
+
+        auto.kulmanopeus = Math.max(
+            -0.012,
+            Math.min(0.012, auto.kulmanopeus)
+        );
     }
 
     // AUTON LIIKE
     auto.x += auto.vx;
     auto.y += auto.vy;
-
     auto.kulma += auto.kulmanopeus;
-    auto.kulmanopeus *= 0.999;
 
     // PYÖRIEN PYÖRIMINEN
     wheelSpin += auto.vx / pyoranSade;
@@ -711,7 +970,11 @@ function paivitaFysiikka() {
 
     matka = Math.max(matka, kameraX / 10);
 
-    // GAME OVER
+    // KOLIKOT
+    tarkistaMatkaKolikot();
+    kerääKolikot();
+
+    // GAME OVER -TARKISTUS
     const kulmaNormalisoitu = Math.atan2(
         Math.sin(auto.kulma),
         Math.cos(auto.kulma)
@@ -721,12 +984,7 @@ function paivitaFysiikka() {
         Math.abs(kulmaNormalisoitu) > Math.PI / 2 &&
         auto.maassa
     ) {
-        pelissa = false;
-        pelinLoppu = true;
-
-        for (const nappain in painetutNappaimet) {
-            painetutNappaimet[nappain] = false;
-        }
+        lopetaPeli();
     }
 }
 
@@ -806,12 +1064,12 @@ function piirraAuto() {
 function piirraPeli() {
     piirraTaivas();
     piirraMaasto();
+
+    piirraKolikot();
     piirraAuto();
 
-    if (nopeusMittari) {
-        nopeusMittari.textContent =
-            Math.floor(Math.abs(auto.vx * 10));
-    }
+    nopeusMittari.textContent =
+        Math.floor(Math.abs(auto.vx * 10));
 
     ctx.fillStyle = "white";
     ctx.font = "24px Arial";
@@ -824,58 +1082,33 @@ function piirraPeli() {
     );
 }
 
-// GAME OVER -RUUTU
-function piirraGameOver() {
-    ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+// ---------------------------------
+// GAME OVER
+// ---------------------------------
 
-    ctx.textAlign = "center";
+function lopetaPeli() {
+    if (!pelissa) return;
 
-    ctx.fillStyle = "red";
-    ctx.font = "bold 65px Arial";
+    pelissa = false;
+    pelinLoppu = true;
 
-    ctx.fillText(
-        "GAME OVER",
-        canvas.width / 2,
-        250
-    );
+    // Pysäytetään kaikki näppäimet
+    for (const nappain in painetutNappaimet) {
+        painetutNappaimet[nappain] = false;
+    }
 
-    ctx.fillStyle = "white";
-    ctx.font = "32px Arial";
+    // Näytetään ajettu matka
+    finalDistance.textContent = Math.floor(matka);
 
-    ctx.fillText(
-        "Pääsit " + Math.floor(matka) + " metriä!",
-        canvas.width / 2,
-        330
-    );
+    // Näytetään ajomatkasta ansaitut kolikot
+    earnedCoins.textContent = ajonAnsaitsematKolikot;
 
-    ctx.fillStyle = "#39a832";
+    // Varmistetaan tallennus
+    tallennaTiedot();
+    paivitaKolikot();
 
-    ctx.fillRect(
-        canvas.width / 2 - 130,
-        390,
-        260,
-        65
-    );
-
-    ctx.fillStyle = "white";
-    ctx.font = "25px Arial";
-
-    ctx.fillText(
-        "YRITÄ UUDELLEEN",
-        canvas.width / 2,
-        432
-    );
-
-    ctx.font = "18px Arial";
-
-    ctx.fillText(
-        "Tai paina ENTER",
-        canvas.width / 2,
-        490
-    );
-
-    ctx.textAlign = "left";
+    // Näytetään GAME OVER -ruutu
+    gameOverScreen.classList.remove("piilossa");
 }
 
 // ---------------------------------
@@ -888,13 +1121,18 @@ function kaynnistaPeli() {
         return;
     }
 
-    // LUODAAN UUSI SATUNNAINEN MAASTO
     luoMaasto();
+    luoKolikot();
 
     naytaValikko(gameArea);
 
+    // Piilotetaan GAME OVER
+    gameOverScreen.classList.add("piilossa");
+
     kameraX = 0;
     matka = 0;
+    viimeisinKolikkoMatka = 0;
+    ajonAnsaitsematKolikot = 0;
     pelinLoppu = false;
 
     alustaAuto();
@@ -911,6 +1149,8 @@ function kaynnistaPeli() {
 
 // AUTON PALAUTTAMINEN
 function palautaAuto() {
+    if (!pelissa) return;
+
     auto.x = kameraX + 180;
     auto.y = maastonKorkeus(auto.x) - 48;
 
@@ -928,6 +1168,8 @@ function palautaAuto() {
 function pysaytaPeli() {
     pelissa = false;
     pelinLoppu = false;
+
+    gameOverScreen.classList.add("piilossa");
 
     for (const nappain in painetutNappaimet) {
         painetutNappaimet[nappain] = false;
@@ -948,7 +1190,10 @@ document.addEventListener("keydown", function(event) {
         event.key === "D"
     ) {
         event.preventDefault();
-        painetutNappaimet[event.key] = true;
+
+        if (pelissa) {
+            painetutNappaimet[event.key] = true;
+        }
     }
 
     if (event.key.toLowerCase() === "r" && pelissa) {
@@ -962,33 +1207,6 @@ document.addEventListener("keydown", function(event) {
 
 document.addEventListener("keyup", function(event) {
     painetutNappaimet[event.key] = false;
-});
-
-// ---------------------------------
-// GAME OVER -NAPIN HIIRIKÄSITTELY
-// ---------------------------------
-
-canvas.addEventListener("click", function(event) {
-    if (!pelinLoppu) return;
-
-    const rect = canvas.getBoundingClientRect();
-
-    const hiiriX =
-        (event.clientX - rect.left) *
-        (canvas.width / rect.width);
-
-    const hiiriY =
-        (event.clientY - rect.top) *
-        (canvas.height / rect.height);
-
-    if (
-        hiiriX >= canvas.width / 2 - 130 &&
-        hiiriX <= canvas.width / 2 + 130 &&
-        hiiriY >= 390 &&
-        hiiriY <= 455
-    ) {
-        kaynnistaPeli();
-    }
 });
 
 // ---------------------------------
@@ -1039,6 +1257,20 @@ menuButton.addEventListener("click", function() {
 });
 
 // ---------------------------------
+// GAME OVER -NAPIT
+// ---------------------------------
+
+restartButton.addEventListener("click", function() {
+    kaynnistaPeli();
+});
+
+gameOverMenuButton.addEventListener("click", function() {
+    pysaytaPeli();
+    naytaValikko(mainChoice);
+    paivitaKolikot();
+});
+
+// ---------------------------------
 // PÄIVITYSNAPIT
 // ---------------------------------
 
@@ -1064,10 +1296,6 @@ function pelisilmukka() {
         piirraPeli();
     }
 
-    if (pelinLoppu) {
-        piirraGameOver();
-    }
-
     requestAnimationFrame(pelisilmukka);
 }
 
@@ -1077,4 +1305,5 @@ function pelisilmukka() {
 
 paivitaKolikot();
 naytaAuto();
+gameOverScreen.classList.add("piilossa");
 pelisilmukka();

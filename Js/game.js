@@ -347,7 +347,7 @@ function ostaAuto() {
     if (tiedot.ostettu) return;
 
     if (kolikot < tiedot.hinta) {
-        alert("Sinulla ei ole tarpeeksi kolikoita!");
+        ("Sinulla ei ole tarpeeksi kolikoita!");
         return;
     }
 
@@ -405,12 +405,12 @@ function ostaPaivitys(tyyppi) {
     const tiedot = autot[valittuAuto];
 
     if (!tiedot.ostettu) {
-        alert("Osta auto ensin!");
+        ("Osta auto ensin!");
         return;
     }
 
     if (tiedot[tyyppi] >= maksimiPaivitysTaso) {
-        alert("Päivitys on jo maksimitasolla!");
+        ("Päivitys on jo maksimitasolla!");
         return;
     }
 
@@ -418,7 +418,7 @@ function ostaPaivitys(tyyppi) {
         paivitystenHinnat[tyyppi] * (tiedot[tyyppi] + 1);
 
     if (kolikot < hinta) {
-        alert("Sinulla ei ole tarpeeksi kolikoita!");
+        ("Sinulla ei ole tarpeeksi kolikoita!");
         return;
     }
 
@@ -496,7 +496,7 @@ function luoMaasto() {
         y: 430
     });
 
-    while (x < 1000000) {
+    while (x < 10000000) {
         const valinta = Math.random();
         const maanKorkeus = 400 + Math.random() * 35;
 
@@ -1117,7 +1117,7 @@ function lopetaPeli() {
 
 function kaynnistaPeli() {
     if (!autot[valittuAuto].ostettu) {
-        alert("Osta auto ensin!");
+        ("Osta auto ensin!");
         return;
     }
 
